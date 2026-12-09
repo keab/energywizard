@@ -34,6 +34,7 @@ from drivers.heatpump_ha_entities import HaEntitiesHeatPumpDriver
 from drivers.heatpump_myuplink import MyUplinkHeatPumpDriver
 from drivers.heatpump_nibe_local import NibeLocalHeatPumpDriver, NibeHotWaterOnlyDriver
 from drivers.heatpump_thermia import ThermiaHusdataHeatPumpDriver
+from drivers.heatpump_rego6xx import Rego6xxHeatPumpDriver
 from drivers.solar import NullSolarDriver, SolarDriver
 from drivers.solar_generic import GenericNumberSolarDriver
 from drivers.solar_ferroamp import FerroampSolarDriver
@@ -67,6 +68,7 @@ HEAT_PUMP_DRIVER_REGISTRY = {
     "thermiq": ThermIQHeatPumpDriver,
     # Värmepump som redan finns i HA via en integration (t.ex. NIBE via HA:s myUplink), läst via entiteterna (#158).
     "ha_entities": HaEntitiesHeatPumpDriver,
+    "rego6xx": Rego6xxHeatPumpDriver,
 }
 SOLAR_DRIVER_REGISTRY = {"solaredge": SolarEdgeSolarDriver, "generic_number": GenericNumberSolarDriver,
                          "huawei_solar": HuaweiSolarServiceDriver, "modbus_register": ModbusRegisterSolarDriver,
@@ -302,6 +304,8 @@ def build_heat_pump_driver(cfg: dict) -> HeatPumpDriver:
         return HaEntitiesHeatPumpDriver(entities=(hp.get("entities") or {}), cfg=hp)
     if driver_cls is ThermIQHeatPumpDriver:
         return ThermIQHeatPumpDriver(prefix=hp.get("prefix"))
+    if driver_cls is Rego6xxHeatPumpDriver:
+        return Rego6xxHeatPumpDriver(entities=(hp.get("entities") or {}), cfg=hp)
     return driver_cls()
 
 
